@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funfare</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="muteBtn" aria-label="Toggle sound">🔊</button>
+    <div id="home">
+        <div class="marquee">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        </div>
+        <h1>Funfare</h1>
+        <p class="tagline">Welcome to Funfare! Grab a ticket, pick a game, play. 🎟️</p>
+
+        <div class="grid">
+            <div class="game-card" data-game="ttt" style="--accent:#FFA630;">
+                <span class="stub">ADMIT ONE</span>
+                <span class="icon">⭕</span>
+                <span class="name">Tic-Tac-Toe</span>
+                <span class="hint">Get 3 in a row!</span>
+            </div>
+            <div class="game-card" data-game="memory" style="--accent:#7BD9C4;">
+                <span class="stub">ADMIT ONE</span>
+                <span class="icon">🧠</span>
+                <span class="name">Memory Match</span>
+                <span class="hint">Find all 8 pairs!</span>
+            </div>
+            <div class="game-card" data-game="snake" style="--accent:#AD9CDE;">
+                <span class="stub">ADMIT ONE</span>
+                <span class="icon">🐍</span>
+                <span class="name">Snake</span>
+                <span class="hint">Eat, grow, don't crash!</span>
+            </div>
+            <div class="game-card" data-game="mole" style="--accent:#FF8FAB;">
+                <span class="stub">ADMIT ONE</span>
+                <span class="icon">🐹</span>
+                <span class="name">Whack-a-Mole</span>
+                <span class="hint">Tap fast, score big!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIC TAC TOE -->
+    <div class="stage" id="stage-ttt">
+        <button class="back-btn">← Back to Funfare</button>
+        <h2>⭕ Tic-Tac-Toe</h2>
+        <p class="howto">Tap any square to place your X. Get three in a row — across, down, or diagonal — before the computer does!</p>
+        <p class="stage-msg" id="tttMsg">You're X — the computer is O. Your turn!</p>
+        <div class="ttt-grid" id="tttGrid"></div>
+        <button class="action-btn" id="tttRestart">New Game</button>
+    </div>
+
+    <!-- MEMORY MATCH -->
+    <div class="stage" id="stage-memory">
+        <button class="back-btn">← Back to Funfare</button>
+        <h2>🧠 Memory Match</h2>
+        <p class="howto">Tap two cards to flip them over. If they match, they stay flipped! Find all 8 pairs in as few moves as you can.</p>
+        <div class="scoreboard">
+            <span class="pill" id="memMoves">Moves: 0</span>
+            <span class="pill" id="memPairs">Pairs: 0 / 8</span>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="stage-msg" id="memMsg"></p>
+        <button class="action-btn" id="memRestart">New Game</button>
+    </div>
+
+    <!-- SNAKE -->
+    <div class="stage" id="stage-snake">
+        <button class="back-btn">← Back to Funfare</button>
+        <h2>🐍 Snake</h2>
+        <p class="howto">Use the arrow keys (or the buttons below) to steer your snake into the apples. Each apple makes you longer — just don't run into the walls or yourself!</p>
+        <div class="scoreboard">
+            <span class="pill" id="snakeScore">Score: 0</span>
+            <span class="pill" id="snakeBest">Best: 0</span>
+        </div>
+        <canvas id="snakeCanvas" width="320" height="320"></canvas>
+        <div class="pad">
+            <button id="padUp">⬆️</button>
+            <button id="padLeft">⬅️</button>
+            <button id="padDown">⬇️</button>
+            <button id="padRight">➡️</button>
+        </div>
+        <p class="stage-msg" id="snakeMsg"></p>
+        <button class="action-btn" id="snakeRestart">Start / Restart</button>
+    </div>
+
+    <!-- WHACK-A-MOLE -->
+    <div class="stage" id="stage-mole">
+        <button class="back-btn">← Back to Funfare</button>
+        <h2>🐹 Whack-a-Mole</h2>
+        <p class="howto">Tap Start, then tap the mole as soon as it pops up! You've got 30 seconds — the moles get quicker as your score climbs.</p>
+        <div class="scoreboard">
+            <span class="pill" id="moleScore">Score: 0</span>
+            <span class="pill" id="moleTime">Time: 30</span>
+        </div>
+        <div class="mole-grid" id="moleGrid"></div>
+        <p class="stage-msg" id="moleMsg">Tap Start to begin!</p>
+        <button class="action-btn" id="moleRestart">Start</button>
+    </div>
+
+    <footer class="note">No ads. Just games. 🎈</footer>
+
+    <script src="sound.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
